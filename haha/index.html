@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gửi cậu ❤️</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url('image/Picture1.png') no-repeat center center / cover;
+      overflow: hidden;
+      text-align: center;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      padding: 40px 30px;
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(255, 75, 110, 0.25);
+      max-width: 480px;
+      width: 90%;
+      z-index: 10;
+    }
+    .heart-icon {
+      font-size: 64px;
+      animation: beat 0.9s infinite alternate;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+    @keyframes beat {
+      to { transform: scale(1.2); }
+    }
+    h1 { color: #ff4769; font-size: 24px; margin-bottom: 12px; }
+    p { color: #555; font-size: 16px; line-height: 1.5; margin-bottom: 28px; }
+    .btn-group { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; position: relative; min-height: 48px; }
+    button {
+      padding: 12px 26px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    #yesBtn {
+      background: #ff4769;
+      color: white;
+      box-shadow: 0 5px 15px rgba(255, 71, 105, 0.4);
+    }
+    #yesBtn:hover { transform: scale(1.08); }
+    .run-btn {
+      background: #e0e0e0;
+      color: #555;
+      position: relative;
+    }
+    .floating-heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      animation: flyUp 4s linear forwards;
+      pointer-events: none;
+    }
+    @keyframes flyUp {
+      to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+    .kiss-fly {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      font-size: 80px;
+      transform: translate(-50%, -50%) scale(0.3);
+      pointer-events: none;
+      z-index: 100;
+      animation: kissFly 1.8s ease-out forwards;
+    }
+    @keyframes kissFly {
+      0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
+      40% { transform: translate(-50%, -70%) scale(1.6) rotate(-10deg); opacity: 1; }
+      100% { transform: translate(-50%, -180%) scale(2.5) rotate(15deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="mainCard">
+    <div class="heart-icon">💖</div>
+    <h1 id="title">Ín oiiiii!</h1>
+    <p id="message">!Có thích Vinh hônggg</p>
+    <div class="btn-group" id="btnGroup">
+      <button id="yesBtn">Thích được chưaaa</button>
+      <button id="noBtn" class="run-btn">Không nha 😜</button>
+      <button id="maybeBtn" class="run-btn">Hơi hơi thích 😜</button>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const runBtns = document.querySelectorAll('.run-btn');
+    const title = document.getElementById('title');
+    const message = document.getElementById('message');
+    const btnGroup = document.getElementById('btnGroup');
+
+    // Làm các nút "Không" và "Hơi hơi thích" chạy trốn
+    function moveButton(btn) {
+      const x = Math.random() * (window.innerWidth - btn.offsetWidth - 40);
+      const y = Math.random() * (window.innerHeight - btn.offsetHeight - 40);
+      btn.style.position = 'fixed';
+      btn.style.left = `${Math.max(20, x)}px`;
+      btn.style.top = `${Math.max(20, y)}px`;
+    }
+
+    runBtns.forEach((btn) => {
+      btn.addEventListener('mouseover', () => moveButton(btn));
+      btn.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        moveButton(btn);
+      });
+    });
+
+    // Khi bấm "Đồng ý"
+    yesBtn.addEventListener('click', () => {
+      title.innerText = "Biết ngay mà hí hí hí!";
+      message.innerText = "Yêu Ín nhiều lắm! 🥰";
+      btnGroup.style.display = 'none';
+      createKiss();
+      setInterval(createHeart, 150);
+    });
+
+    function createKiss() {
+      const kiss = document.createElement('div');
+      kiss.className = 'kiss-fly';
+      kiss.innerText = '💋';
+      document.body.appendChild(kiss);
+      setTimeout(() => kiss.remove(), 1800);
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      heart.innerText = ['❤️', '💖', '💕', '🌸', '✨'][Math.floor(Math.random() * 5)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+  </script>
+</body>
+</html>
